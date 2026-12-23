@@ -177,7 +177,6 @@ p {
   display: block;
   width: 94%;
   margin: auto;
-  transform: scale(0.84) rotateX(39deg) rotateZ(-19deg);
   filter: drop-shadow(0 13px 0 var(--line)) drop-shadow(0 19px 18px #02191220);
 }
 .caption {
@@ -234,9 +233,6 @@ details p,
       background-color 0.25s,
       color 0.25s,
       transform 0.35s;
-  }
-  .scene:hover .pitch {
-    transform: scale(0.84) rotateX(22deg) rotateZ(-9deg);
   }
   .trail {
     animation: pass 2.8s linear 1;
@@ -327,5 +323,90 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .ball {
     display: none;
+  }
+}
+:root {
+  --grass: light-dark(#a9dcbe, #1a5947);
+  --edge: light-dark(#88b7a3, #12302b);
+}
+.viewbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 3%;
+}
+.viewbar .tag {
+  font-size: 11px;
+}
+.view {
+  border-bottom: 1px solid var(--mark);
+  color: var(--ink);
+  font-size: 14px;
+  padding: 10px 0;
+}
+.view:hover {
+  color: var(--accent);
+}
+.scene {
+  background: radial-gradient(ellipse, var(--field), transparent 69%);
+}
+.pitch {
+  width: 100%;
+  filter: drop-shadow(0 16px 14px #02191225);
+}
+.caption {
+  margin: 0 3%;
+}
+details {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px clamp(16px, 3vw, 40px);
+}
+details:hover,
+details[open] {
+  border-color: var(--mark);
+  background: color-mix(in srgb, var(--field) 26%, transparent);
+}
+details p {
+  max-width: 70ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div,
+  .hero figure {
+    animation: arrive 0.65s ease-out backwards;
+  }
+  .hero figure {
+    animation-delay: 0.12s;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  details,
+  .action,
+  .next {
+    transition:
+      background 0.22s,
+      border-color 0.22s,
+      transform 0.22s;
+  }
+  .action:hover,
+  .next:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 480px) {
+  .viewbar,
+  .caption {
+    margin: 0;
+  }
+  .viewbar .tag {
+    font-size: 10px;
+  }
+  .view {
+    font-size: 13px;
   }
 }
