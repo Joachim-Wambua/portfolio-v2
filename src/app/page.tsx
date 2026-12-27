@@ -17,7 +17,7 @@ export default function Home() {
       <main>
         <section className="hero">
           <div>
-            <div className="tag">Joachim Mwengi &nbsp; / &nbsp; Bonn, DE</div>
+            <div className="tag">Joachim Mwengi &nbsp; / &nbsp; Data Scientist |  Football Analyst</div>
             <h1>
               Reading <br />
               the game <br />
