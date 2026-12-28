@@ -157,7 +157,7 @@ export default function Pitch() {
           className="pitch"
           viewBox="0 0 760 520"
           role="img"
-          aria-label={`Four passes by the green team: ${move.name}`}
+          aria-label={`Four passes by the attacking team: ${move.name}`}
         >
           <defs>
             <radialGradient id="turf">
