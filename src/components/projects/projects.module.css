@@ -1,0 +1,174 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 12px 0 42px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--ink);
+  text-decoration: none;
+}
+.art {
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    var(--field),
+    color-mix(in srgb, var(--field) 38%, var(--bg))
+  );
+  border-radius: 18px;
+  overflow: hidden;
+}
+.card .art {
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 30px);
+}
+.grid .copy h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 0;
+  font-size: clamp(23px, 2vw, 32px);
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+}
+.copy h2 span,
+.eyebrow,
+.count button {
+  color: var(--accent);
+}
+.eyebrow,
+.tags {
+  font:
+    500 12px/1.6 ui-monospace,
+    monospace;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+.copy p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 16px 0 24px;
+}
+.tags {
+  margin-top: auto;
+  color: var(--muted);
+}
+.tools,
+.filters,
+.count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tools,
+.count {
+  justify-content: space-between;
+  gap: 16px;
+}
+.tools button,
+.tools input,
+.count button {
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tools button,
+.tools input {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 11px 16px;
+  border-radius: 30px;
+  background: var(--bg);
+  min-height: 44px;
+}
+.tools input {
+  cursor: text;
+  min-width: 0;
+  flex: 1;
+  max-width: 330px;
+  flex-basis: 220px;
+}
+.tools input::placeholder {
+  color: var(--muted);
+}
+.tools button:hover,
+.card:hover {
+  border-color: var(--accent);
+}
+.tools button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.count {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 12px 0;
+  min-height: 42px;
+}
+.count button {
+  padding: 10px 0;
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+main.detail h1 {
+  font-size: clamp(36px, 6.6vw, 94px);
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+.detail p {
+  max-width: 65ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .card svg {
+    transition:
+      transform 0.32s ease,
+      border-color 0.32s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+  }
+  .card:hover svg {
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tools input {
+    max-width: none;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}
