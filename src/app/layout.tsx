@@ -1,3 +1,4 @@
+import { Studio } from "./Studio";
 import "./globals.css";
 
 export const metadata = { title: "Joachim Mwengi | Football analytics" };
@@ -27,7 +28,15 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Studio />
+        {children}
+        <footer>
+          <a href="https://github.com/Joachim-Wambua">GitHub</a>
+          <a href="https://www.linkedin.com/in/joachim-wambua/">LinkedIn</a>
+          <a href="#home">Back to top ↑</a>
+        </footer>
+      </body>
     </html>
   );
 }
