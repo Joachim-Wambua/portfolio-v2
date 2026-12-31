@@ -1,5 +1,12 @@
 import { Studio } from "./Studio";
 import "./globals.css";
+import {Inter} from "next/font/google"
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-paragraph",
+  display: "swap",
+})
 
 export const metadata = { title: "Joachim Mwengi | Football analytics" };
 
@@ -24,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
       </head>
