@@ -4,7 +4,7 @@ import { Open_Sans, Inter } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-title",
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -24,14 +24,14 @@ export const metadata = {
     icon: [
       {
         url: "/icons/favicon-light.ico",
-        type: "image/png",
-        sizes: "64x64",
+        type: "image/x-icon",
+        sizes: "16x16 32x32 48x48",
         media: "(prefers-color-scheme: light)",
       },
       {
         url: "/icons/favicon-dark.ico",
-        type: "image/png",
-        sizes: "64x64",
+        type: "image/x-icon",
+        sizes: "16x16 32x32 48x48",
         media: "(prefers-color-scheme: dark)",
       },
     ],
