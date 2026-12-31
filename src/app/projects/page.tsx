@@ -11,7 +11,9 @@ export default function Projects() {
       <Reveal>
         <h2>Research &amp; practice</h2>
         <details>
-          <summary>SoccerNet · research in progress</summary>
+          <summary className="summary-title">
+            SoccerNet · Research in Progress
+          </summary>
           <p>
             When a player disappears behind another player, can a tracker
             identify them correctly when they return? I’m exploring this
@@ -19,7 +21,7 @@ export default function Projects() {
           </p>
         </details>
         <details>
-          <summary>FDAM · match analysis</summary>
+          <summary className="summary-title">FDAM · match analysis</summary>
           <p>
             In the Football Data Analytics Mentorship, I used Python and pandas
             to examine where Argentina’s actions took place and how expected
@@ -27,7 +29,9 @@ export default function Projects() {
           </p>
         </details>
         <details>
-          <summary>KomezArt · web engineering</summary>
+          <summary className="summary-title">
+            KomezArt · Web Development
+          </summary>
           <p>
             My earlier work includes an e-commerce website and a data management
             dashboard for KomezArt.

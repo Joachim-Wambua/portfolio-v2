@@ -1,14 +1,50 @@
 import { Studio } from "./Studio";
 import "./globals.css";
-import {Inter} from "next/font/google"
+import { Open_Sans, Inter } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-title",
+  display: "swap",
+});
+
+const openSans = Open_Sans({
+  subsets: ["latin"],
   variable: "--font-paragraph",
   display: "swap",
-})
+});
 
-export const metadata = { title: "Joachim Mwengi | Football analytics" };
+export const metadata = {
+  title: "Joachim Mwengi | Football Analytics",
+
+  description:
+    "Software engineering, machine learning, computer vision and football analytics.",
+
+  icons: {
+    icon: [
+      {
+        url: "/icons/favicon-light.ico",
+        type: "image/png",
+        sizes: "64x64",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons/favicon-dark.ico",
+        type: "image/png",
+        sizes: "64x64",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+};
 
 const initialTheme = `(function () {
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -31,7 +67,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${openSans.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
       </head>
