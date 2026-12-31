@@ -2,6 +2,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import Image from "next/image";
+
 export function Studio() {
   function intro() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,11 +27,33 @@ export function Studio() {
   return (
     <>
       <div className="intro" aria-hidden="true">
-        JM<span>.</span>
+        <Image
+          src="/images/kim-brand.png"
+          alt=""
+          width={160}
+          height={160}
+          className="intro-logo"
+        />
       </div>
       <header id="home">
         <Link className="logo" href="/" aria-label="Home">
-          JM<span>.</span>
+          {/* Light Mode Logo */}
+          <Image
+            src="/images/kim-brand-dark.png"
+            alt="Personal Logo"
+            width={120}
+            height={120}
+            className="brand-logo logo-light"
+          />
+
+          {/* Dark Mode Logo */}
+          <Image
+            src="/images/kim-brand.png"
+            alt="Personal Logo"
+            width={120}
+            height={120}
+            className="brand-logo logo-dark"
+          />
         </Link>
         <nav aria-label="Primary">
           <Link href="/projects">Projects</Link>

@@ -69,7 +69,17 @@ header {
 .logo {
   font: bold 30px Arial;
   letter-spacing: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.intro-logo {
+  width: clamp(120px, 14vw, 180px);
+  height: auto;
+  object-fit: contain;
+}
+
 .logo span,
 em,
 .tag {
@@ -371,6 +381,49 @@ details[open] {
 details p {
   max-width: 70ch;
 }
+.brand-logo {
+  width: 56px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+/* Light mode */
+
+.logo-light {
+  display: block;
+}
+
+.logo-dark {
+  display: none;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+/* Hover interaction */
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo:hover .brand-logo {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .brand-logo {
+    width: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero > div,
   .hero figure {
