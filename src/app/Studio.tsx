@@ -56,8 +56,8 @@ export function Studio() {
           />
         </Link>
         <nav aria-label="Primary">
-          <Link href="/projects">Projects</Link>
-          <Link href="/about">About</Link>
+          <Link className="nav-link" href="/projects">Projects</Link>
+          <Link className="nav-link" href="/about">About</Link>
           <ThemeToggle />
         </nav>
       </header>

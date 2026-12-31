@@ -80,6 +80,17 @@ header {
   object-fit: contain;
 }
 
+.nav-link {
+  font-family: var(--font-paragraph), Arial, sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.summary-title {
+  font-family: var(--font-paragraph), Arial, sans-serif;
+  font-weight: 700
+}
+
 .logo span,
 em,
 .tag {
@@ -151,7 +162,7 @@ figure {
 h1 {
   font-size: clamp(61px, 7.4vw, 112px);
   letter-spacing: -0.078em;
-  font-family: var(--font-paragraph), Arial, sans-serif;
+  font-family: var(--font-heading), Arial, sans-serif;
   font-weight: 600;
   line-height: 0.96;
   margin: 24px 0;
@@ -208,9 +219,10 @@ section + section {
 }
 h2 {
   font-size: clamp(32px, 4vw, 60px);
+  font-family: var(--font-heading), Arial, sans-serif;
   letter-spacing: -0.055em;
   line-height: 1.12;
-  font-weight: 500;
+  font-weight: 600;
   margin: 15px 0 25px;
 }
 details {
